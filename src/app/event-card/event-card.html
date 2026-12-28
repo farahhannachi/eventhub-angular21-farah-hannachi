@@ -1,0 +1,26 @@
+<article [class.active]="isFavorite()">
+  <img [src]="event().imageUrl" [alt]="event().title" />
+  <div class="body">
+    <span class="category">{{ event().category | uppercase }}</span>
+    <h2>{{ event().title }}</h2>
+    <p>📅 {{ event().date | date: 'd MMMM y' }}</p>
+    <p class="price">
+      @if (event().price === 0) {
+        Gratuit
+      } @else {
+        {{ event().price | currency: 'TND' : 'symbol' : '1.0-2' }}
+      }
+    </p>
+
+    <div class="actions">
+      <button type="button" (click)="onToggleFavorite()">
+        @if (isFavorite()) {
+          ★ Retirer des favoris
+        } @else {
+          ☆ Ajouter aux favoris
+        }
+      </button>
+      <a [routerLink]="['/events', event().id]">Voir les détails</a>
+    </div>
+  </div>
+</article>
