@@ -1,0 +1,24 @@
+<a routerLink="/events">← Retour à la liste</a>
+
+@if (event(); as item) {
+  <article>
+    <img [src]="item.imageUrl" [alt]="item.title" />
+    <div class="body">
+      <span class="category">{{ item.category | uppercase }}</span>
+      <h1>{{ item.title }}</h1>
+      <p><strong>Date :</strong> {{ item.date | date: 'fullDate' }}</p>
+      <p><strong>Lieu :</strong> {{ item.place }}</p>
+      <p>
+        <strong>Prix :</strong>
+        @if (item.price === 0) {
+          Gratuit
+        } @else {
+          {{ item.price | currency: 'TND' : 'symbol' : '1.0-2' }}
+        }
+      </p>
+      <p>{{ item.description }}</p>
+    </div>
+  </article>
+} @else {
+  <p class="message">Événement introuvable : aucun événement avec l'identifiant « {{ id() }} ».</p>
+}
